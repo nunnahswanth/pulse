@@ -1,5 +1,7 @@
 # Pulse
 
+[Open Pulse ↗](https://pulse-haswanth.vercel.app)
+
 Model subscription revenue as pricing, signups and churn change.
 
 Starting with 240 subscribers at $29 per month, adding 44 and losing 7 gives **277 subscribers and $8,033 MRR** in month one.
