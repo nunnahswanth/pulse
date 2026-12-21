@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pulse · Subscription simulator</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor"><path stroke="#e4ff84" stroke-width="4" fill="none" d="M0 17h7l5-12 7 22 5-10h8"/></svg>Pulse</div><div class="row"><span class="tag">Simulation · Sample inputs</span><button id="save">Export CSV ↓</button></div></header>
+<main>
+<div class="spread"><h1>Subscription forecast</h1><select id="months" aria-label="Forecast length"><option value="6">6 months</option><option value="12" selected>12 months</option><option value="24">24 months</option></select></div>
+<div class="layout">
+<section>
+<div class="stats">
+<div><small>Ending MRR</small><h2 id="mrr"></h2></div><div><small>Active subscribers</small><h2 id="count"></h2></div><div><small>Annual run rate</small><h2 id="arr"></h2></div>
+</div>
+<div class="panel graph">
+<div class="spread"><h2>Monthly recurring revenue</h2><small>USD</small></div>
+<svg viewBox="0 0 700 295" id="chart" role="img" aria-label="Monthly recurring revenue by month"></svg>
+<div class="spread"><label><input type="checkbox" id="compare" checked> Show baseline</label><span class="tag">Month 0 → <span id="end"></span></span></div>
+</div>
+</section>
+<aside class="panel"><div class="spread"><h2>Assumptions</h2><button id="reset">Reset</button></div>
+<label>Starting subscribers <output id="startOut"></output><input type="range" min="0" max="2000" value="240" id="start"></label>
+<label>New subscribers / month <output id="newOut"></output><input type="range" min="0" max="250" value="44" id="new"></label>
+<label>Monthly price <output id="priceOut"></output><input type="range" min="1" max="150" value="29" id="price"></label>
+<label>Monthly churn <output id="churnOut"></output><input type="range" min="0" max="25" step="0.5" value="3" id="churn"></label>
+<p class="muted">Each month, cancellations are rounded to the nearest subscriber before new signups are added.</p></aside>
+</div>
+<details class="panel"><summary>Monthly breakdown</summary><div class="scroll"><table><thead><tr><th>Month</th><th>New</th><th>Lost</th><th>Active</th><th>MRR</th></tr></thead><tbody id="table"></tbody></table></div></details>
+</main>
+<div role="status" id="notice"></div>
+</body>
+</html>
